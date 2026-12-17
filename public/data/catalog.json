@@ -99,47 +99,6 @@
   ],
   "products": [
     {
-      "id": "prod-nova-phone",
-      "category_id": "cat-digital-phone",
-      "name_zh": "Nova 17 Pro 钛金属旗舰",
-      "name_en": "Nova 17 Pro Titanium",
-      "subtitle_zh": "5x 潜望长焦 · 航空级钛金属边框",
-      "subtitle_en": "5x Telephoto · Aerospace Titanium",
-      "icon": "smartphone",
-      "price": 6499,
-      "status": "in_stock",
-      "cover_image": "demo/phone.svg",
-      "images": [
-        "demo/phone.svg"
-      ],
-      "description_zh": "温润微弧钛金属中框搭配高强度微晶面板，三摄全焦段光学防抖系统，全天候旗舰体验。",
-      "description_en": "Aerospace-grade titanium frame with ceramic shield glass and a triple-camera OIS optical system built for everyday flagship performance.",
-      "specs": [
-        {
-          "key_zh": "存储容量",
-          "key_en": "Capacity",
-          "value_zh": "256GB / 512GB 可选",
-          "value_en": "256GB / 512GB"
-        },
-        {
-          "key_zh": "防护等级",
-          "key_en": "Rating",
-          "value_zh": "IP68 防尘防水",
-          "value_en": "IP68 Water & Dust Resistant"
-        },
-        {
-          "key_zh": "接口规格",
-          "key_en": "Connector",
-          "value_zh": "USB-C (USB 3.2 Gen 2)",
-          "value_en": "USB-C (USB 3.2 Gen 2)"
-        }
-      ],
-      "is_published": 1,
-      "sort_order": 3,
-      "created_at": "2026-12-17T00:00:00.000Z",
-      "updated_at": "2026-12-17T00:00:00.000Z"
-    },
-    {
       "id": "prod-halo-lamp",
       "category_id": "cat-lifestyle-desk",
       "name_zh": "Halo 光环智能桌面氛围灯",
