@@ -97,5 +97,35 @@
       "created_at": "2026-12-17T00:00:00.000Z"
     }
   ],
-  "products": []
+  "products": [
+    {
+      "id": "prod-64bb1590-f",
+      "category_id": "cat-digital-laptop",
+      "name_zh": "gpt成品号（日抛号）",
+      "name_en": "gpt成品号（日抛号）",
+      "subtitle_zh": "用多久看运气，无质保，建议修改2fa，也可修改邮箱地址，教程联系我发你",
+      "subtitle_en": "",
+      "icon": "uploads/2026-12/aac73594-21ad-4639-bd7b-597d04efdb27.png",
+      "price": 18,
+      "status": "in_stock",
+      "cover_image": "uploads/2026-12/792cc9a6-456a-441f-80df-56c0d3672c32.png",
+      "images": [
+        "uploads/2026-12/792cc9a6-456a-441f-80df-56c0d3672c32.png"
+      ],
+      "description_zh": "日抛不代表只能用一天，用多久看运气，运气好用满一个月，无质保，建议修改2fa，也可修改邮箱地址，教程联系我发你",
+      "description_en": "",
+      "specs": [
+        {
+          "key_zh": "规格",
+          "key_en": "Spec",
+          "value_zh": "",
+          "value_en": ""
+        }
+      ],
+      "is_published": 1,
+      "sort_order": 2,
+      "created_at": "2026-12-17T17:57:43.626Z",
+      "updated_at": "2026-12-17T17:57:43.626Z"
+    }
+  ]
 }
