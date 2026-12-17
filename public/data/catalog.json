@@ -97,47 +97,5 @@
       "created_at": "2026-12-17T00:00:00.000Z"
     }
   ],
-  "products": [
-    {
-      "id": "prod-halo-lamp",
-      "category_id": "cat-lifestyle-desk",
-      "name_zh": "Halo 光环智能桌面氛围灯",
-      "name_en": "Halo Smart Desk Lamp",
-      "subtitle_zh": "Ra97 高显色 · 无极触控调光",
-      "subtitle_en": "CRI Ra97 · Stepless Touch Dimming",
-      "icon": "lamp",
-      "price": 459,
-      "status": "in_stock",
-      "cover_image": "demo/lamp.svg",
-      "images": [
-        "demo/lamp.svg"
-      ],
-      "description_zh": "极简阳极氧化铝灯柱设计，模拟自然日光色温曲线（2700K-6500K），护眼无频闪，适合书桌与床头。",
-      "description_en": "Minimalist anodized aluminum silhouette with natural daylight color temperature tuning (2700K–6500K) and flicker-free eye comfort.",
-      "specs": [
-        {
-          "key_zh": "显色指数",
-          "key_en": "CRI",
-          "value_zh": "Ra ≥ 97",
-          "value_en": "Ra ≥ 97"
-        },
-        {
-          "key_zh": "色温范围",
-          "key_en": "Color Temp",
-          "value_zh": "2700K - 6500K",
-          "value_en": "2700K - 6500K"
-        },
-        {
-          "key_zh": "材质工艺",
-          "key_en": "Material",
-          "value_zh": "阳极氧化铝合金 + 光学柔光罩",
-          "value_en": "Anodized Aluminum + Diffuser"
-        }
-      ],
-      "is_published": 1,
-      "sort_order": 4,
-      "created_at": "2026-12-17T00:00:00.000Z",
-      "updated_at": "2026-12-17T00:00:00.000Z"
-    }
-  ]
+  "products": []
 }
