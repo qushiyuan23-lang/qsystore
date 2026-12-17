@@ -24,6 +24,22 @@ export function App() {
 
   useEffect(() => {
     void loadCatalog();
+
+    let lastFetchAt = Date.now();
+    const refreshIfStale = () => {
+      if (document.visibilityState === "hidden") return;
+      const now = Date.now();
+      if (now - lastFetchAt < 15000) return;
+      lastFetchAt = now;
+      void loadCatalog();
+    };
+
+    window.addEventListener("focus", refreshIfStale);
+    document.addEventListener("visibilitychange", refreshIfStale);
+    return () => {
+      window.removeEventListener("focus", refreshIfStale);
+      document.removeEventListener("visibilitychange", refreshIfStale);
+    };
   }, [loadCatalog]);
 
   useEffect(() => {

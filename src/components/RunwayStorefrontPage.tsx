@@ -680,7 +680,7 @@ export const RunwayStorefrontPage: React.FC<RunwayStorefrontPageProps> = ({
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
-      showToast(lang === "zh" ? "清单已复制，可直接发送给私人微信" : "Shortlist copied");
+      showToast(lang === "zh" ? "清单已复制，可直接发送给私人 QQ / 微信" : "Shortlist copied");
     } catch {
       // ignore clipboard denial
     }
@@ -1179,7 +1179,7 @@ export const RunwayStorefrontPage: React.FC<RunwayStorefrontPageProps> = ({
                       </span>
                       <span style={{ fontSize: 11, color: "#66625c" }}>
                         {lang === "zh"
-                          ? "不提供线上支付 · 购买请联系私人微信"
+                          ? "不提供线上支付 · 购买请联系私人 QQ / 微信"
                           : "Showcase only · Contact privately to buy"}
                       </span>
                     </div>
