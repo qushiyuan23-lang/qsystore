@@ -132,54 +132,6 @@
   ],
   "products": [
     {
-      "id": "prod-studio-book",
-      "category_id": "cat-digital-laptop",
-      "name_zh": "ProBook Studio 14 轻薄工作站",
-      "name_en": "ProBook Studio 14 Workstation",
-      "subtitle_zh": "120Hz 原彩视网膜屏 · 全铝合金一体机身",
-      "subtitle_en": "120Hz Liquid Retina Display · Unibody Aluminum",
-      "icon": "laptop",
-      "price": 8999,
-      "status": "hot",
-      "cover_image": "demo/laptop.svg",
-      "images": [
-        "demo/laptop.svg",
-        "demo/workspace.svg"
-      ],
-      "description_zh": "采用精密 CNC 一体成型铝合金机身，配备高色准 120Hz 自适应刷新率显示屏与长效静音散热架构，适合移动办公、设计与影像剪辑。",
-      "description_en": "Precision CNC unibody aluminum chassis with a color-accurate 120Hz adaptive display and whisper-quiet thermal architecture for creators and professionals.",
-      "specs": [
-        {
-          "key_zh": "屏幕尺寸",
-          "key_en": "Display",
-          "value_zh": "14.2 英寸 3024×1964",
-          "value_en": "14.2-inch 3024×1964"
-        },
-        {
-          "key_zh": "内存 / 存储",
-          "key_en": "Memory / Storage",
-          "value_zh": "24GB 统一内存 · 1TB SSD",
-          "value_en": "24GB Unified · 1TB SSD"
-        },
-        {
-          "key_zh": "续航时间",
-          "key_en": "Battery Life",
-          "value_zh": "最长约 18 小时",
-          "value_en": "Up to 18 hours"
-        },
-        {
-          "key_zh": "整机重量",
-          "key_en": "Weight",
-          "value_zh": "1.55 kg",
-          "value_en": "1.55 kg"
-        }
-      ],
-      "is_published": 1,
-      "sort_order": 1,
-      "created_at": "2026-12-17T00:00:00.000Z",
-      "updated_at": "2026-12-17T00:00:00.000Z"
-    },
-    {
       "id": "prod-air-anc",
       "category_id": "cat-audio-headphone",
       "name_zh": "Acoustic Max 主动降噪头戴耳机",
