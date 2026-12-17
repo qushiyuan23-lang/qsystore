@@ -53,17 +53,6 @@
       "created_at": "2026-12-17T00:00:00.000Z"
     },
     {
-      "id": "cat-accessories-charge",
-      "parent_id": "cat-accessories",
-      "name_zh": "快充与线材",
-      "name_en": "Charging & Cables",
-      "slug": "charging",
-      "icon": "zap",
-      "sort_order": 1,
-      "is_visible": 1,
-      "created_at": "2026-12-17T00:00:00.000Z"
-    },
-    {
       "id": "cat-digital-phone",
       "parent_id": "cat-digital",
       "name_zh": "成品号（质保25天）",
@@ -104,17 +93,6 @@
       "slug": "lifestyle",
       "icon": "uploads/2026-12/f3b3c127-38f5-4dcc-8c76-b8bbafd60466.png",
       "sort_order": 3,
-      "is_visible": 1,
-      "created_at": "2026-12-17T00:00:00.000Z"
-    },
-    {
-      "id": "cat-accessories",
-      "parent_id": null,
-      "name_zh": "精选配件",
-      "name_en": "Accessories",
-      "slug": "accessories",
-      "icon": "watch",
-      "sort_order": 4,
       "is_visible": 1,
       "created_at": "2026-12-17T00:00:00.000Z"
     }
@@ -240,47 +218,6 @@
       ],
       "is_published": 1,
       "sort_order": 4,
-      "created_at": "2026-12-17T00:00:00.000Z",
-      "updated_at": "2026-12-17T00:00:00.000Z"
-    },
-    {
-      "id": "prod-gan-140w",
-      "category_id": "cat-accessories-charge",
-      "name_zh": "GaN Pro 140W 氮化镓多口桌面充",
-      "name_en": "GaN Pro 140W Multi-Port Charger",
-      "subtitle_zh": "3×USB-C + 1×USB-A · PD 3.1 协议",
-      "subtitle_en": "3×USB-C + 1×USB-A · PD 3.1",
-      "icon": "zap",
-      "price": 299,
-      "status": "hot",
-      "cover_image": "demo/charger.svg",
-      "images": [
-        "demo/charger.svg"
-      ],
-      "description_zh": "第三代氮化镓温控芯片，单口最高 140W 满血输出，轻松同时为笔记本、平板与手机快速补电。",
-      "description_en": "3rd-gen GaN thermal management with up to 140W single-port PD 3.1 output to fast-charge laptops, tablets, and phones simultaneously.",
-      "specs": [
-        {
-          "key_zh": "最大功率",
-          "key_en": "Max Output",
-          "value_zh": "140W (PD 3.1)",
-          "value_en": "140W (PD 3.1)"
-        },
-        {
-          "key_zh": "输出接口",
-          "key_en": "Ports",
-          "value_zh": "3×USB-C + 1×USB-A",
-          "value_en": "3×USB-C + 1×USB-A"
-        },
-        {
-          "key_zh": "重量体积",
-          "key_en": "Weight",
-          "value_zh": "235g 便携折叠插脚",
-          "value_en": "235g Foldable Prongs"
-        }
-      ],
-      "is_published": 1,
-      "sort_order": 5,
       "created_at": "2026-12-17T00:00:00.000Z",
       "updated_at": "2026-12-17T00:00:00.000Z"
     }
