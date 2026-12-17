@@ -44,10 +44,10 @@
     {
       "id": "cat-lifestyle-desk",
       "parent_id": "cat-lifestyle",
-      "name_zh": "桌面美学好物",
-      "name_en": "Desk Setup",
+      "name_zh": "4块接码",
+      "name_en": "four yuan",
       "slug": "desk-setup",
-      "icon": "sparkles",
+      "icon": "uploads/2026-12/e7ba8532-1ab9-4822-a8c7-09da988b84ef.png",
       "sort_order": 1,
       "is_visible": 1,
       "created_at": "2026-12-17T00:00:00.000Z"
