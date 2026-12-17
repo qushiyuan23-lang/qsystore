@@ -99,10 +99,10 @@
     {
       "id": "cat-lifestyle",
       "parent_id": null,
-      "name_zh": "品质家居",
-      "name_en": "Home & Living",
+      "name_zh": "codex接码",
+      "name_en": "take phone number",
       "slug": "lifestyle",
-      "icon": "lamp",
+      "icon": "uploads/2026-12/f3b3c127-38f5-4dcc-8c76-b8bbafd60466.png",
       "sort_order": 3,
       "is_visible": 1,
       "created_at": "2026-12-17T00:00:00.000Z"
