@@ -64,6 +64,17 @@
       "created_at": "2026-12-17T00:00:00.000Z"
     },
     {
+      "id": "cat-digital-phone",
+      "parent_id": "cat-digital",
+      "name_zh": "成品号（质保25天）",
+      "name_en": "25D",
+      "slug": "smartphones",
+      "icon": "uploads/2026-12/c786a16e-be8c-40f0-a242-a468f3ac145e.png",
+      "sort_order": 1,
+      "is_visible": 1,
+      "created_at": "2026-12-17T00:00:00.000Z"
+    },
+    {
       "id": "cat-digital-laptop",
       "parent_id": "cat-digital",
       "name_zh": "成品号（无质保）",
@@ -81,17 +92,6 @@
       "name_en": "Audio & Sound",
       "slug": "audio",
       "icon": "headphones",
-      "sort_order": 2,
-      "is_visible": 1,
-      "created_at": "2026-12-17T00:00:00.000Z"
-    },
-    {
-      "id": "cat-digital-phone",
-      "parent_id": "cat-digital",
-      "name_zh": "智能手机",
-      "name_en": "Smartphones",
-      "slug": "smartphones",
-      "icon": "smartphone",
       "sort_order": 2,
       "is_visible": 1,
       "created_at": "2026-12-17T00:00:00.000Z"
