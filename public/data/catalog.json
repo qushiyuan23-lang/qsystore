@@ -99,47 +99,6 @@
   ],
   "products": [
     {
-      "id": "prod-air-anc",
-      "category_id": "cat-audio-headphone",
-      "name_zh": "Acoustic Max 主动降噪头戴耳机",
-      "name_en": "Acoustic Max ANC Headphones",
-      "subtitle_zh": "空间音频 · 40 小时超长续航",
-      "subtitle_en": "Spatial Audio · 40-Hour Battery",
-      "icon": "headphones",
-      "price": 2199,
-      "status": "new",
-      "cover_image": "demo/headphones.svg",
-      "images": [
-        "demo/headphones.svg"
-      ],
-      "description_zh": "搭载双芯混合主动降噪与定制 40mm 高动态单元，记忆棉透气耳罩贴合耳廓，支持多设备无缝切换。",
-      "description_en": "Dual-chip hybrid active noise cancellation paired with custom 40mm dynamic drivers, breathable memory foam cushions, and seamless multi-device switching.",
-      "specs": [
-        {
-          "key_zh": "降噪深度",
-          "key_en": "ANC Depth",
-          "value_zh": "最高 -45dB 混合降噪",
-          "value_en": "Up to -45dB Hybrid ANC"
-        },
-        {
-          "key_zh": "蓝牙版本",
-          "key_en": "Bluetooth",
-          "value_zh": "Bluetooth 5.4",
-          "value_en": "Bluetooth 5.4"
-        },
-        {
-          "key_zh": "快充支持",
-          "key_en": "Fast Charge",
-          "value_zh": "充电 10 分钟听歌 5 小时",
-          "value_en": "10 min charge for 5 hrs playback"
-        }
-      ],
-      "is_published": 1,
-      "sort_order": 2,
-      "created_at": "2026-12-17T00:00:00.000Z",
-      "updated_at": "2026-12-17T00:00:00.000Z"
-    },
-    {
       "id": "prod-nova-phone",
       "category_id": "cat-digital-phone",
       "name_zh": "Nova 17 Pro 钛金属旗舰",
