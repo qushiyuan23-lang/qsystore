@@ -22,8 +22,8 @@
     {
       "id": "cat-digital",
       "parent_id": null,
-      "name_zh": "成品号（质保25天）",
-      "name_en": "成品号（质保25天）",
+      "name_zh": "成品号",
+      "name_en": "成品号",
       "slug": "digital",
       "icon": "uploads/2026-12/6ecf4f67-9134-40ff-a0be-909509185838.png",
       "sort_order": 1,
