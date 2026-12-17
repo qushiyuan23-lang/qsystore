@@ -88,10 +88,10 @@
     {
       "id": "cat-audio",
       "parent_id": null,
-      "name_zh": "声学影音",
-      "name_en": "Audio & Sound",
+      "name_zh": "直冲自己账号",
+      "name_en": "直冲自己账号",
       "slug": "audio",
-      "icon": "headphones",
+      "icon": "uploads/2026-12/52a018d5-2cce-4114-a272-9d2ffceb34ac.png",
       "sort_order": 2,
       "is_visible": 1,
       "created_at": "2026-12-17T00:00:00.000Z"
