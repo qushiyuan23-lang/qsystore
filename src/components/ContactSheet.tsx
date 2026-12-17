@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Check, Copy, Mail, MessageCircle, Phone, ShieldAlert, X } from "lucide-react";
+import { Check, Copy, MessageCircle, MessageSquare, ShieldAlert, X } from "lucide-react";
 import type { Lang, SiteSettings } from "../shared/types";
 import { MESSAGES } from "../lib/i18n";
 import { resolveAssetUrl } from "../lib/assets";
@@ -36,6 +36,8 @@ export const ContactSheet: React.FC<ContactSheetProps> = ({
   };
 
   const note = lang === "zh" ? settings.contact_note_zh : settings.contact_note_en;
+  const hasQqQr = Boolean(settings.contact_qq_qr_url);
+  const hasWechatQr = Boolean(settings.contact_qr_url);
 
   return (
     <div
@@ -104,38 +106,103 @@ export const ContactSheet: React.FC<ContactSheetProps> = ({
             </div>
           )}
 
-          {settings.contact_qr_url && (
+          {/* Dual QR Codes: 1. QQ QR, 2. WeChat QR */}
+          {(hasQqQr || hasWechatQr) && (
             <div
               style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 8,
-                padding: 16,
-                borderRadius: 18,
-                background: "var(--bg-secondary)",
-                border: "1px solid var(--separator)",
+                display: "grid",
+                gridTemplateColumns:
+                  hasQqQr && hasWechatQr ? "repeat(2, minmax(0, 1fr))" : "1fr",
+                gap: 12,
               }}
             >
-              <img
-                src={resolveAssetUrl(settings.contact_qr_url)}
-                alt={t.scanQr}
-                style={{
-                  width: 176,
-                  height: 176,
-                  objectFit: "contain",
-                  borderRadius: 14,
-                  background: "#ffffff",
-                  padding: 6,
-                }}
-              />
-              <span style={{ fontSize: 12.5, color: "var(--label-secondary)", fontWeight: 500 }}>
-                {t.scanQr}
-              </span>
+              {hasQqQr && (
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: 14,
+                    borderRadius: 18,
+                    background: "var(--bg-secondary)",
+                    border: "1px solid var(--separator)",
+                  }}
+                >
+                  <img
+                    src={resolveAssetUrl(settings.contact_qq_qr_url)}
+                    alt={t.scanQqQr}
+                    style={{
+                      width: 148,
+                      height: 148,
+                      objectFit: "contain",
+                      borderRadius: 12,
+                      background: "#ffffff",
+                      padding: 6,
+                    }}
+                  />
+                  <span style={{ fontSize: 12.5, color: "var(--label-secondary)", fontWeight: 500 }}>
+                    {t.scanQqQr}
+                  </span>
+                </div>
+              )}
+
+              {hasWechatQr && (
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: 14,
+                    borderRadius: 18,
+                    background: "var(--bg-secondary)",
+                    border: "1px solid var(--separator)",
+                  }}
+                >
+                  <img
+                    src={resolveAssetUrl(settings.contact_qr_url)}
+                    alt={t.scanQr}
+                    style={{
+                      width: 148,
+                      height: 148,
+                      objectFit: "contain",
+                      borderRadius: 12,
+                      background: "#ffffff",
+                      padding: 6,
+                    }}
+                  />
+                  <span style={{ fontSize: 12.5, color: "var(--label-secondary)", fontWeight: 500 }}>
+                    {t.scanQr}
+                  </span>
+                </div>
+              )}
             </div>
           )}
 
+          {/* Contact Rows: 1. QQ, 2. WeChat */}
           <div className="swift-list-group">
+            {settings.contact_qq && (
+              <div className="swift-list-row">
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <MessageSquare size={17} color="var(--tint)" />
+                  <div>
+                    <div style={{ fontSize: 12, color: "var(--label-secondary)" }}>{t.qqLabel}</div>
+                    <div style={{ fontWeight: 600 }}>{settings.contact_qq}</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="swift-btn swift-btn-tinted"
+                  style={{ height: 30, padding: "0 12px", fontSize: 12.5 }}
+                  onClick={() => copyText("qq", settings.contact_qq)}
+                >
+                  {copiedField === "qq" ? <Check size={14} /> : <Copy size={14} />}
+                  {copiedField === "qq" ? t.copied : t.copy}
+                </button>
+              </div>
+            )}
+
             {settings.contact_wechat && (
               <div className="swift-list-row">
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -153,58 +220,6 @@ export const ContactSheet: React.FC<ContactSheetProps> = ({
                 >
                   {copiedField === "wechat" ? <Check size={14} /> : <Copy size={14} />}
                   {copiedField === "wechat" ? t.copied : t.copy}
-                </button>
-              </div>
-            )}
-
-            {settings.contact_phone && (
-              <div className="swift-list-row">
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <Phone size={17} color="var(--tint)" />
-                  <div>
-                    <div style={{ fontSize: 12, color: "var(--label-secondary)" }}>{t.phoneLabel}</div>
-                    <a
-                      href={`tel:${settings.contact_phone.replace(/\s+/g, "")}`}
-                      style={{ fontWeight: 600, textDecoration: "none", color: "var(--label-primary)" }}
-                    >
-                      {settings.contact_phone}
-                    </a>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className="swift-btn swift-btn-secondary"
-                  style={{ height: 30, padding: "0 12px", fontSize: 12.5 }}
-                  onClick={() => copyText("phone", settings.contact_phone)}
-                >
-                  {copiedField === "phone" ? <Check size={14} /> : <Copy size={14} />}
-                  {copiedField === "phone" ? t.copied : t.copy}
-                </button>
-              </div>
-            )}
-
-            {settings.contact_email && (
-              <div className="swift-list-row">
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <Mail size={17} color="var(--label-secondary)" />
-                  <div>
-                    <div style={{ fontSize: 12, color: "var(--label-secondary)" }}>{t.emailLabel}</div>
-                    <a
-                      href={`mailto:${settings.contact_email}`}
-                      style={{ fontWeight: 600, textDecoration: "none", color: "var(--label-primary)" }}
-                    >
-                      {settings.contact_email}
-                    </a>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className="swift-btn swift-btn-secondary"
-                  style={{ height: 30, padding: "0 12px", fontSize: 12.5 }}
-                  onClick={() => copyText("email", settings.contact_email)}
-                >
-                  {copiedField === "email" ? <Check size={14} /> : <Copy size={14} />}
-                  {copiedField === "email" ? t.copied : t.copy}
                 </button>
               </div>
             )}
