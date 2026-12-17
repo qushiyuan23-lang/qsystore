@@ -33,10 +33,10 @@
     {
       "id": "cat-audio-headphone",
       "parent_id": "cat-audio",
-      "name_zh": "头戴与降噪耳机",
-      "name_en": "Headphones",
+      "name_zh": "124元直冲自己号",
+      "name_en": "124元直冲",
       "slug": "headphones",
-      "icon": "headphones",
+      "icon": "uploads/2026-12/61a1cef9-6117-4473-8524-c86a6faa2953.png",
       "sort_order": 1,
       "is_visible": 1,
       "created_at": "2026-12-17T00:00:00.000Z"
