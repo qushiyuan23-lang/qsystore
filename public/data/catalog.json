@@ -97,17 +97,6 @@
       "created_at": "2026-12-17T00:00:00.000Z"
     },
     {
-      "id": "cat-audio-speaker",
-      "parent_id": "cat-audio",
-      "name_zh": "桌面音箱",
-      "name_en": "Desktop Speakers",
-      "slug": "speakers",
-      "icon": "speaker",
-      "sort_order": 2,
-      "is_visible": 1,
-      "created_at": "2026-12-17T00:00:00.000Z"
-    },
-    {
       "id": "cat-lifestyle",
       "parent_id": null,
       "name_zh": "品质家居",
@@ -292,41 +281,6 @@
       ],
       "is_published": 1,
       "sort_order": 5,
-      "created_at": "2026-12-17T00:00:00.000Z",
-      "updated_at": "2026-12-17T00:00:00.000Z"
-    },
-    {
-      "id": "prod-sound-cube",
-      "category_id": "cat-audio-speaker",
-      "name_zh": "SoundCube Hi-Fi 桌面无线音箱",
-      "name_en": "SoundCube Hi-Fi Wireless Speaker",
-      "subtitle_zh": "360° 全向声场 · 胡桃木声学腔体",
-      "subtitle_en": "360° Omnidirectional · Walnut Acoustic Cabinet",
-      "icon": "speaker",
-      "price": 1380,
-      "status": "preorder",
-      "cover_image": "demo/speaker.svg",
-      "images": [
-        "demo/speaker.svg"
-      ],
-      "description_zh": "声学编织网布与实木底座融合，内置独立高音与长冲程低音单元，呈现通透细腻的桌面声场。",
-      "description_en": "Acoustic woven fabric meets a solid walnut base with dedicated tweeter and long-throw woofer for rich, room-filling sound.",
-      "specs": [
-        {
-          "key_zh": "输出功率",
-          "key_en": "Audio Power",
-          "value_zh": "60W RMS",
-          "value_en": "60W RMS"
-        },
-        {
-          "key_zh": "连接方式",
-          "key_en": "Connectivity",
-          "value_zh": "Wi-Fi / 蓝牙 5.3 / AUX",
-          "value_en": "Wi-Fi / Bluetooth 5.3 / AUX"
-        }
-      ],
-      "is_published": 1,
-      "sort_order": 6,
       "created_at": "2026-12-17T00:00:00.000Z",
       "updated_at": "2026-12-17T00:00:00.000Z"
     }
