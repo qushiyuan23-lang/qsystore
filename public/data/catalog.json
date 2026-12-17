@@ -3,20 +3,20 @@
     "id": 1,
     "site_name_zh": "qsystore · xiaoqu的ai小铺",
     "site_name_en": "qsystore · xiaoqu's AI Shop",
-    "site_icon": "sparkles",
+    "site_icon": "uploads/2026-12/62ab0a67-b7a7-4b58-828b-7d13303504eb.webp",
     "site_icon_url": "",
     "tagline_zh": "全品类商品与实时价格陈列目录",
     "tagline_en": "Curated multi-category catalog & live pricing",
     "notice_zh": "重要提示：本网站仅提供商品与价格展示，不提供任何在线购买或支付服务；如需购买，请通过页面私人联系方式联系下单。",
     "notice_en": "Important Notice: This website is for product & price showcase only and does NOT provide online purchasing or checkout. Please contact us privately to purchase.",
     "currency_symbol": "¥",
-    "contact_qq": "待配置QQ号",
-    "contact_wechat": "qsystore_service",
-    "contact_note_zh": "工作时间 09:30 - 22:00，添加 QQ 或微信时请备注商品名称。",
-    "contact_note_en": "Available 09:30 - 22:00 (UTC+8). Please mention the product name when messaging.",
+    "contact_qq": "522284099",
+    "contact_wechat": "qsy522284099",
+    "contact_note_zh": "添加 QQ 或微信时请备注商品名称。",
+    "contact_note_en": "Please mention the product name when messaging.",
     "contact_qq_qr_url": "demo/contact-qr.svg",
-    "contact_qr_url": "demo/contact-qr.svg",
-    "updated_at": "2026-12-18T00:00:00.000Z"
+    "contact_qr_url": "uploads/2026-12/a93cee72-9701-4c69-9f44-450348ba0212.png",
+    "updated_at": "2026-12-17T18:16:02.639Z"
   },
   "categories": [
     {
