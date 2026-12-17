@@ -184,6 +184,35 @@
       "sort_order": 3,
       "created_at": "2026-12-17T18:01:25.913Z",
       "updated_at": "2026-12-17T18:01:25.913Z"
+    },
+    {
+      "id": "prod-af8401c6-e",
+      "category_id": "cat-lifestyle",
+      "name_zh": "codex接短信码服务",
+      "name_en": "codex接短信码服务",
+      "subtitle_zh": "一次性接码服务",
+      "subtitle_en": "",
+      "icon": "uploads/2026-12/ed03fcd6-e50b-4a62-8577-8578ab9dbee0.png",
+      "price": 4,
+      "status": "in_stock",
+      "cover_image": "uploads/2026-12/6e4a12f4-941d-40b2-b781-0148cfd280db.png",
+      "images": [
+        "uploads/2026-12/6e4a12f4-941d-40b2-b781-0148cfd280db.png"
+      ],
+      "description_zh": "一次性接码服务",
+      "description_en": "",
+      "specs": [
+        {
+          "key_zh": "规格",
+          "key_en": "Spec",
+          "value_zh": "",
+          "value_en": ""
+        }
+      ],
+      "is_published": 1,
+      "sort_order": 4,
+      "created_at": "2026-12-17T18:03:06.474Z",
+      "updated_at": "2026-12-17T18:03:06.474Z"
     }
   ]
 }
