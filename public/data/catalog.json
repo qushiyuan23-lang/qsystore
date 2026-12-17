@@ -99,6 +99,35 @@
   ],
   "products": [
     {
+      "id": "prod-a0201c03-f",
+      "category_id": "cat-digital-phone",
+      "name_zh": "成品号（质保25天）",
+      "name_en": "成品号（质保25天）",
+      "subtitle_zh": "极其稳定，风控概率小于5%，若被风控，按质保规则进行质保",
+      "subtitle_en": "",
+      "icon": "uploads/2026-12/729196d0-c890-42d0-bfa5-f39c07315647.png",
+      "price": 65,
+      "status": "in_stock",
+      "cover_image": "uploads/2026-12/06d17cc0-c5a7-4130-a044-6b0e317c94ab.png",
+      "images": [
+        "uploads/2026-12/06d17cc0-c5a7-4130-a044-6b0e317c94ab.png"
+      ],
+      "description_zh": "目前市面上最稳的成品号，基本都能用满一个月，运气好触发延迟扣款可以用一个多月。",
+      "description_en": "",
+      "specs": [
+        {
+          "key_zh": "规格",
+          "key_en": "Spec",
+          "value_zh": "",
+          "value_en": ""
+        }
+      ],
+      "is_published": 1,
+      "sort_order": 1,
+      "created_at": "2026-12-17T18:00:10.711Z",
+      "updated_at": "2026-12-17T18:00:10.711Z"
+    },
+    {
       "id": "prod-64bb1590-f",
       "category_id": "cat-digital-laptop",
       "name_zh": "gpt成品号（日抛号）",
