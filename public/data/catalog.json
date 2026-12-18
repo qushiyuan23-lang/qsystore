@@ -192,8 +192,8 @@
     {
       "id": "prod-d802a2f1-d",
       "category_id": "cat-audio-headphone",
-      "name_zh": "gpt直冲自己号",
-      "name_en": "gpt直冲自己号",
+      "name_zh": "gpt plus直冲自己号",
+      "name_en": "gpt plus直冲自己号",
       "subtitle_zh": "低价直冲，本店引流产品，低利润",
       "subtitle_en": "",
       "icon": "uploads/2026-12/9415abab-e1a4-4da0-a659-b958d4b1598f.png",
@@ -216,7 +216,7 @@
       "is_published": 1,
       "sort_order": 3,
       "created_at": "2026-12-17T18:01:25.913Z",
-      "updated_at": "2026-12-17T18:01:25.913Z"
+      "updated_at": "2026-12-18T07:12:16.517Z"
     },
     {
       "id": "prod-af8401c6-e",
