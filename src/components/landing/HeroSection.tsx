@@ -95,7 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               style={{
                 transform: isLeft ? "rotateY(10deg)" : "rotateY(-10deg)",
               }}
-              className="group relative w-[258px] xl:w-[292px] rounded-2xl border border-white/20 bg-white/[0.06] backdrop-blur-2xl p-3 text-left cursor-pointer shadow-[0_22px_50px_-18px_rgba(0,0,0,0.9)] hover:border-purple-400/60 hover:bg-white/[0.11] transition-all duration-300 overflow-hidden"
+              className="group relative w-[258px] xl:w-[292px] rounded-2xl border border-white/25 bg-[#0C0C0C]/55 backdrop-blur-2xl p-3 text-left cursor-pointer shadow-[0_22px_50px_-18px_rgba(0,0,0,0.92)] hover:border-purple-400/70 hover:bg-[#0C0C0C]/70 transition-all duration-300 overflow-hidden"
             >
               {/* Animated hover sheen */}
               <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-cyan-400/10 via-purple-500/10 to-pink-500/10" />
@@ -249,7 +249,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* EchoText Background Title + 3-Column Holographic Stage */}
       <div className="relative flex-1 flex flex-col items-center justify-center px-5 md:px-10 py-3 z-10">
         {/* Background Dynamic EchoText */}
-        <div className="w-full flex justify-center items-center mb-3 sm:mb-5 z-10 overflow-visible">
+        <div className="w-full flex justify-center items-center mb-6 sm:mb-8 z-10 overflow-visible">
           <EchoText
             key={lang}
             text={lang === "zh" ? "XIAOQU的AI小铺" : "XIAOQU'S AI SHOP"}
@@ -283,7 +283,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.15 }}
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-white/[0.06] backdrop-blur-xl px-3.5 py-1.5 text-[11px] font-medium text-cyan-200 shadow-[0_0_24px_rgba(56,189,248,0.18)]"
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-[#0C0C0C]/60 backdrop-blur-xl px-3.5 py-1.5 text-[11px] font-medium text-cyan-100 shadow-[0_0_24px_rgba(56,189,248,0.22)]"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
@@ -370,7 +370,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.15 }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-white/[0.06] backdrop-blur-xl px-3.5 py-1.5 text-[11px] font-medium text-purple-200 shadow-[0_0_24px_rgba(168,85,247,0.22)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-[#0C0C0C]/60 backdrop-blur-xl px-3.5 py-1.5 text-[11px] font-medium text-purple-100 shadow-[0_0_24px_rgba(168,85,247,0.24)]"
             >
               <Sparkles size={12} className="text-purple-300" />
               <span>
@@ -395,7 +395,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     key={cat.id}
                     type="button"
                     onClick={() => scrollTo("runway")}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.07] hover:bg-white/[0.16] hover:border-cyan-300/50 backdrop-blur-xl px-3 py-1 text-[11px] text-[#E2EDF5] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#0C0C0C]/55 hover:bg-[#0C0C0C]/75 hover:border-cyan-300/60 backdrop-blur-xl px-3 py-1 text-[11px] text-[#E2EDF5] transition-all cursor-pointer"
                   >
                     <EntityIcon value={cat.icon} size={12} />
                     <span>{lang === "zh" ? cat.name_zh : cat.name_en}</span>
