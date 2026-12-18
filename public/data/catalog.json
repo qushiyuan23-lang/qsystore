@@ -224,6 +224,33 @@
       "sort_order": 4,
       "created_at": "2026-12-17T18:03:06.474Z",
       "updated_at": "2026-12-17T18:03:06.474Z"
+    },
+    {
+      "id": "prod-d8b68242-b",
+      "category_id": "cat-a5063c98-7",
+      "name_zh": "muse成品号2亿token（无质保）",
+      "name_en": "muse成品号2亿token（无质保）",
+      "subtitle_zh": "",
+      "subtitle_en": "",
+      "icon": "uploads/2026-12/de07a199-f59d-47b3-92a9-825f7f2043d1.png",
+      "price": 4,
+      "status": "in_stock",
+      "cover_image": "",
+      "images": [],
+      "description_zh": "",
+      "description_en": "",
+      "specs": [
+        {
+          "key_zh": "规格",
+          "key_en": "Spec",
+          "value_zh": "",
+          "value_en": ""
+        }
+      ],
+      "is_published": 1,
+      "sort_order": 5,
+      "created_at": "2026-12-18T07:00:09.567Z",
+      "updated_at": "2026-12-18T07:00:09.567Z"
     }
   ]
 }
