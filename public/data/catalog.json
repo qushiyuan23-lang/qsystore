@@ -235,8 +235,10 @@
       "icon": "uploads/2026-12/de07a199-f59d-47b3-92a9-825f7f2043d1.png",
       "price": 4,
       "status": "in_stock",
-      "cover_image": "",
-      "images": [],
+      "cover_image": "uploads/2026-12/a78e1bf2-e225-4a3e-a71a-bcbd433361e7.png",
+      "images": [
+        "uploads/2026-12/a78e1bf2-e225-4a3e-a71a-bcbd433361e7.png"
+      ],
       "description_zh": "",
       "description_en": "",
       "specs": [
@@ -250,7 +252,7 @@
       "is_published": 1,
       "sort_order": 5,
       "created_at": "2026-12-18T07:00:09.567Z",
-      "updated_at": "2026-12-18T07:00:09.567Z"
+      "updated_at": "2026-12-18T07:02:24.342Z"
     },
     {
       "id": "prod-3c90de1c-3",
