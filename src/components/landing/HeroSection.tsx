@@ -84,8 +84,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           transition={{ duration, repeat: Infinity, ease: "easeInOut" }}
         >
           <Magnet
-            padding={80}
-            strength={5}
+            padding={24}
+            strength={12}
             activeTransition="transform 0.25s ease-out"
             inactiveTransition="transform 0.5s ease-in-out"
           >
@@ -249,7 +249,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* EchoText Background Title + 3-Column Holographic Stage */}
       <div className="relative flex-1 flex flex-col items-center justify-center px-5 md:px-10 py-3 z-10">
         {/* Background Dynamic EchoText */}
-        <div className="w-full flex justify-center items-center mb-1 sm:-mb-3 z-10 overflow-visible">
+        <div className="w-full flex justify-center items-center mb-3 sm:mb-5 z-10 overflow-visible">
           <EchoText
             key={lang}
             text={lang === "zh" ? "XIAOQU的AI小铺" : "XIAOQU'S AI SHOP"}
@@ -312,8 +312,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="pointer-events-none absolute -inset-4 rounded-[38px] bg-gradient-to-tr from-purple-600/25 via-transparent to-cyan-400/25 blur-xl" />
               <FadeIn delay={0.3} y={24}>
                 <Magnet
-                  padding={150}
-                  strength={3}
+                  padding={36}
+                  strength={10}
                   activeTransition="transform 0.3s ease-out"
                   inactiveTransition="transform 0.6s ease-in-out"
                 >
