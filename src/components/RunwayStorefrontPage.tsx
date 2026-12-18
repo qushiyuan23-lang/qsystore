@@ -458,14 +458,14 @@ export const RunwayStorefrontPage: React.FC<RunwayStorefrontPageProps> = ({
 
   // Autoplay 5s Timer
   useEffect(() => {
-    if (!isPlaying || engaged || panelHover || isZoomed || isDragging || lookCount <= 1) {
+    if (!isPlaying || engaged || panelHover || isZoomed || Boolean(detailProduct) || isDragging || lookCount <= 1) {
       return;
     }
     const timer = window.setTimeout(() => {
       nextLook();
     }, 5000);
     return () => window.clearTimeout(timer);
-  }, [isPlaying, engaged, panelHover, isZoomed, isDragging, lookCount, tickRunKey, nextLook]);
+  }, [isPlaying, engaged, panelHover, isZoomed, detailProduct, isDragging, lookCount, tickRunKey, nextLook]);
 
   // Custom Cursor on fine-pointer desktops
   useEffect(() => {
@@ -536,6 +536,10 @@ export const RunwayStorefrontPage: React.FC<RunwayStorefrontPageProps> = ({
   // Keyboard Navigation
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && detailProduct) {
+        setDetailProduct(null);
+        return;
+      }
       if (e.key === "Escape" && isZoomed) {
         setIsZoomed(false);
         return;
@@ -552,7 +556,7 @@ export const RunwayStorefrontPage: React.FC<RunwayStorefrontPageProps> = ({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isZoomed, nextLook, prevLook]);
+  }, [detailProduct, isZoomed, nextLook, prevLook]);
 
   // Pointer Drag on Stage
   const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -686,6 +690,13 @@ export const RunwayStorefrontPage: React.FC<RunwayStorefrontPageProps> = ({
     }
   };
 
+  const openProductDetail = useCallback((product: Product) => {
+    setEngaged(true);
+    setIsPlaying(false);
+    setIsZoomed(false);
+    setDetailProduct(product);
+  }, []);
+
   const renderShowcaseCard = (product: Product, interactivePins = false) => {
     const title = lang === "zh" ? product.name_zh : product.name_en;
     const cat = categoryMap.get(product.category_id);
@@ -784,8 +795,8 @@ export const RunwayStorefrontPage: React.FC<RunwayStorefrontPageProps> = ({
                   </div>
                   <p className="rw-sub">
                     {lang === "zh"
-                      ? "拖拽或点击旋转 3D 商品陈列环，点击正面展示卡可放大标记并查看价格与私人联系方式。"
-                      : "Drag or click to turn the 3D product ring. Tap the front showcase to inspect pins, prices, and private contact."}
+                      ? "拖拽或点击旋转 3D 商品陈列环，点击正面展示卡或商品图标可查看卖点、详细描述与私人联系方式。"
+                      : "Drag or click to turn the 3D product ring. Tap the front showcase or any product icon to view highlights, details, and private contact."}
                   </p>
                 </div>
 
@@ -911,12 +922,25 @@ export const RunwayStorefrontPage: React.FC<RunwayStorefrontPageProps> = ({
                             onClick={() => {
                               if (performance.now() < physicsRef.current.suppressClickUntil) return;
                               if (signedRank === 0) {
-                                setEngaged(true);
-                                setIsPlaying(false);
-                                setIsZoomed(true);
+                                openProductDetail(product);
                               } else {
                                 moveTo(Math.round(physicsRef.current.target) + signedRank);
                               }
+                            }}
+                          />
+                          <button
+                            type="button"
+                            className="rw-showcase-icon-hit"
+                            data-rw-zoom
+                            aria-label={
+                              lang === "zh"
+                                ? `查看 ${product.name_zh} 卖点与详情`
+                                : `View ${product.name_en} details`
+                            }
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (performance.now() < physicsRef.current.suppressClickUntil) return;
+                              openProductDetail(product);
                             }}
                           />
                         </div>
@@ -942,9 +966,22 @@ export const RunwayStorefrontPage: React.FC<RunwayStorefrontPageProps> = ({
                           aria-label={`View ${lang === "zh" ? product.name_zh : product.name_en}`}
                           onClick={() => {
                             if (performance.now() < physicsRef.current.suppressClickUntil) return;
-                            setEngaged(true);
-                            setIsPlaying(false);
-                            setIsZoomed(true);
+                            openProductDetail(product);
+                          }}
+                        />
+                        <button
+                          type="button"
+                          className="rw-showcase-icon-hit"
+                          data-rw-zoom
+                          aria-label={
+                            lang === "zh"
+                              ? `查看 ${product.name_zh} 卖点与详情`
+                              : `View ${product.name_en} details`
+                          }
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (performance.now() < physicsRef.current.suppressClickUntil) return;
+                            openProductDetail(product);
                           }}
                         />
                       </div>
