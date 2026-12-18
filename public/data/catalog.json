@@ -110,35 +110,6 @@
   ],
   "products": [
     {
-      "id": "prod-3c90de1c-3",
-      "category_id": "cat-digital",
-      "name_zh": "muse31亿token（稳定版本质保2天）",
-      "name_en": "muse31亿token（稳定版本质保2天）",
-      "subtitle_zh": "本人已稳定使用一个多月",
-      "subtitle_en": "",
-      "icon": "uploads/2026-12/2c808736-7094-4d52-9b08-a17a1b0a93f0.png",
-      "price": 16,
-      "status": "in_stock",
-      "cover_image": "uploads/2026-12/ab7ce37d-8afe-463b-a463-9c5050fb8a86.png",
-      "images": [
-        "uploads/2026-12/ab7ce37d-8afe-463b-a463-9c5050fb8a86.png"
-      ],
-      "description_zh": "",
-      "description_en": "",
-      "specs": [
-        {
-          "key_zh": "规格",
-          "key_en": "Spec",
-          "value_zh": "",
-          "value_en": ""
-        }
-      ],
-      "is_published": 1,
-      "sort_order": 0,
-      "created_at": "2026-12-18T07:02:00.907Z",
-      "updated_at": "2026-12-18T07:02:00.907Z"
-    },
-    {
       "id": "prod-a0201c03-f",
       "category_id": "cat-digital-phone",
       "name_zh": "成品号（质保25天）",
@@ -280,6 +251,35 @@
       "sort_order": 5,
       "created_at": "2026-12-18T07:00:09.567Z",
       "updated_at": "2026-12-18T07:00:09.567Z"
+    },
+    {
+      "id": "prod-3c90de1c-3",
+      "category_id": "cat-digital",
+      "name_zh": "muse31亿token（稳定版本质保2天）",
+      "name_en": "muse31亿token（稳定版本质保2天）",
+      "subtitle_zh": "本人已稳定使用一个多月",
+      "subtitle_en": "",
+      "icon": "uploads/2026-12/2c808736-7094-4d52-9b08-a17a1b0a93f0.png",
+      "price": 16,
+      "status": "in_stock",
+      "cover_image": "uploads/2026-12/ab7ce37d-8afe-463b-a463-9c5050fb8a86.png",
+      "images": [
+        "uploads/2026-12/ab7ce37d-8afe-463b-a463-9c5050fb8a86.png"
+      ],
+      "description_zh": "",
+      "description_en": "",
+      "specs": [
+        {
+          "key_zh": "规格",
+          "key_en": "Spec",
+          "value_zh": "",
+          "value_en": ""
+        }
+      ],
+      "is_published": 1,
+      "sort_order": 6,
+      "created_at": "2026-12-18T07:02:00.907Z",
+      "updated_at": "2026-12-18T07:02:11.372Z"
     }
   ]
 }
