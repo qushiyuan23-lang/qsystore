@@ -1,6 +1,14 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Globe, ShieldAlert, Sparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Globe,
+  ShieldAlert,
+  Sparkles,
+} from "lucide-react";
 import type { CatalogPayload, Lang, Product } from "../../shared/types";
 import { MESSAGES } from "../../lib/i18n";
 import { resolveAssetUrl } from "../../lib/assets";
@@ -10,6 +18,7 @@ import { Magnet } from "./Magnet";
 import { ContactButton } from "./ContactButton";
 import RippleDistortion from "./RippleDistortion";
 import EchoText from "./EchoText";
+import CardSwap, { Card, type CardSwapHandle } from "./CardSwap";
 
 interface HeroSectionProps {
   catalog: CatalogPayload;
@@ -28,14 +37,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   const { settings, products, categories } = catalog;
   const t = MESSAGES[lang];
-  const featured = products[0] ?? null;
-  const featuredCat = featured
-    ? categories.find((c) => c.id === featured.category_id)
-    : undefined;
+
+  const cardSwapRef = useRef<CardSwapHandle | null>(null);
+  const [activeSwapIndex, setActiveSwapIndex] = useState(0);
+
+  useEffect(() => {
+    setActiveSwapIndex((prev) => (products.length > 0 ? prev % products.length : 0));
+  }, [products.length]);
 
   const parentCategories = categories.filter((c) => !c.parent_id);
 
-  // Pick side-wing showcase products (excluding featured when possible)
+  // Side wings showcase complementary products while the center CardSwap cycles ALL products
   const otherProducts = products.length > 1 ? products.slice(1) : products;
   const pickAt = (idx: number): Product | null =>
     otherProducts.length > 0 ? otherProducts[idx % otherProducts.length] : null;
@@ -95,13 +107,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               style={{
                 transform: isLeft ? "rotateY(10deg)" : "rotateY(-10deg)",
               }}
-              className="group relative w-[258px] xl:w-[292px] rounded-2xl border border-white/25 bg-[#0C0C0C]/55 backdrop-blur-2xl p-3 text-left cursor-pointer shadow-[0_22px_50px_-18px_rgba(0,0,0,0.92)] hover:border-purple-400/70 hover:bg-[#0C0C0C]/70 transition-all duration-300 overflow-hidden"
+              className="group relative w-[240px] xl:w-[266px] rounded-2xl border border-white/25 bg-[#0C0C0C]/55 backdrop-blur-2xl p-3 text-left cursor-pointer shadow-[0_22px_50px_-18px_rgba(0,0,0,0.92)] hover:border-purple-400/70 hover:bg-[#0C0C0C]/70 transition-all duration-300 overflow-hidden"
             >
-              {/* Animated hover sheen */}
               <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-cyan-400/10 via-purple-500/10 to-pink-500/10" />
 
               <div className="relative z-10 flex items-center gap-3">
-                <div className="w-16 h-16 rounded-xl bg-white/95 shrink-0 overflow-hidden flex items-center justify-center p-1.5 shadow-inner">
+                <div className="w-14 h-14 xl:w-16 xl:h-16 rounded-xl bg-white/95 shrink-0 overflow-hidden flex items-center justify-center p-1.5 shadow-inner">
                   {item.cover_image ? (
                     <img
                       src={resolveAssetUrl(item.cover_image)}
@@ -109,7 +120,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
                     />
                   ) : (
-                    <EntityIcon value={item.icon} size={30} />
+                    <EntityIcon value={item.icon} size={28} />
                   )}
                 </div>
 
@@ -141,6 +152,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     );
   };
 
+  const activeProduct = products[activeSwapIndex] ?? products[0] ?? null;
+
   return (
     <section
       className="relative min-h-screen flex flex-col justify-between bg-[#0C0C0C]"
@@ -171,7 +184,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         />
       </div>
 
-      {/* Subtle Vignette Overlay for Foreground Contrast & Seamless Bottom Fade */}
+      {/* Subtle Vignette Overlay */}
       <div
         className="pointer-events-none absolute inset-0 z-[2]"
         style={{
@@ -180,7 +193,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }}
       />
 
-      {/* Ambient Orbital Halo Rings Behind Center Showcase */}
+      {/* Ambient Orbital Halo Rings */}
       <div className="pointer-events-none absolute inset-0 z-[4] flex items-center justify-center overflow-hidden">
         <motion.div
           animate={{ rotate: 360 }}
@@ -246,10 +259,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </nav>
       </FadeIn>
 
-      {/* EchoText Background Title + 3-Column Holographic Stage */}
-      <div className="relative flex-1 flex flex-col items-center justify-center px-5 md:px-10 py-3 z-10">
+      {/* EchoText Background Title + 3-Column Holographic Stage with CardSwap */}
+      <div className="relative flex-1 flex flex-col items-center justify-center px-4 md:px-8 py-2 z-10">
         {/* Background Dynamic EchoText */}
-        <div className="w-full flex justify-center items-center mb-6 sm:mb-8 z-10 overflow-visible">
+        <div className="w-full flex justify-center items-center mb-4 sm:mb-6 z-10 overflow-visible">
           <EchoText
             key={lang}
             text={lang === "zh" ? "XIAOQU的AI小铺" : "XIAOQU'S AI SHOP"}
@@ -268,16 +281,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             cursorRadius={340}
             duration={900}
             ease="ease-out"
-            fontSize="clamp(2.25rem, 8.2vw, 6.8rem)"
+            fontSize="clamp(2.2rem, 8vw, 6.4rem)"
             fontWeight={800}
             color="#E8F1F8"
             className="uppercase tracking-tight text-center"
           />
         </div>
 
-        {/* Center Featured Showcase + Left/Right Floating Holographic Wings */}
-        <div className="relative w-full max-w-[1380px] mx-auto flex items-center justify-center gap-6 xl:gap-10 z-20">
-          {/* LEFT WING: Live Status HUD + Floating Side Product Cards */}
+        {/* Center CardSwap Deck (ALL current & future products) + Left/Right Floating Wings */}
+        <div className="relative w-full max-w-[1400px] mx-auto flex items-center justify-center gap-4 xl:gap-8 z-20">
+          {/* LEFT WING */}
           <div className="hidden lg:flex flex-col items-end gap-3.5 shrink-0">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -298,73 +311,160 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {leftCards.map((item, idx) => renderWingCard(item, "left", idx))}
 
-            {/* Animated Neon Beam Divider */}
             <motion.div
               animate={{ opacity: [0.35, 0.85, 0.35], scaleX: [0.92, 1, 0.92] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              className="w-44 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/70 to-purple-500/80 origin-right"
+              className="w-40 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/70 to-purple-500/80 origin-right"
             />
           </div>
 
-          {/* CENTER FEATURED CARD */}
-          {featured && (
-            <div className="relative shrink-0 z-20">
-              <div className="pointer-events-none absolute -inset-4 rounded-[38px] bg-gradient-to-tr from-purple-600/25 via-transparent to-cyan-400/25 blur-xl" />
-              <FadeIn delay={0.3} y={24}>
-                <Magnet
-                  padding={36}
-                  strength={10}
-                  activeTransition="transform 0.3s ease-out"
-                  inactiveTransition="transform 0.6s ease-in-out"
+          {/* CENTER CAROUSEL: React Bits <CardSwap /> displaying ALL products */}
+          {products.length > 0 && (
+            <div className="relative flex flex-col items-center shrink-0 z-20">
+              <div className="pointer-events-none absolute -inset-4 rounded-[38px] bg-gradient-to-tr from-purple-600/20 via-transparent to-cyan-400/20 blur-2xl" />
+
+              <div className="relative w-[320px] sm:w-[410px] h-[355px] sm:h-[385px]">
+                <CardSwap
+                  ref={cardSwapRef}
+                  width={315}
+                  height={305}
+                  cardDistance={34}
+                  verticalDistance={24}
+                  depth={75}
+                  skewAmount={4}
+                  visibleCards={Math.min(4, Math.max(1, products.length))}
+                  delay={4000}
+                  autoplay
+                  pauseOnHover
+                  draggable
+                  speed={1}
+                  bounce={0.35}
+                  parallax={0.4}
+                  hoverSpread={0.12}
+                  dim={0.5}
+                  cardRadius={22}
+                  intro
+                  theme="dark"
+                  onChange={(idx) => setActiveSwapIndex(idx)}
+                  onCardClick={(idx, position) => {
+                    if (position === 0 && products[idx]) {
+                      onSelectProduct(products[idx]);
+                    }
+                  }}
                 >
+                  {products.map((item, idx) => {
+                    const cat = categories.find((c) => c.id === item.category_id);
+                    const title = lang === "zh" ? item.name_zh : item.name_en;
+                    const catTitle = cat ? (lang === "zh" ? cat.name_zh : cat.name_en) : "";
+                    const subtitle = lang === "zh" ? item.subtitle_zh : item.subtitle_en;
+
+                    return (
+                      <Card key={item.id}>
+                        <div className="card-swap-item" style={{ padding: 12, gap: 8 }}>
+                          {/* Top Header */}
+                          <div className="card-swap-head" style={{ padding: "0 2px", height: 28 }}>
+                            <span className="card-swap-icon" style={{ width: 26, height: 26 }}>
+                              <EntityIcon value={item.icon} size={14} />
+                            </span>
+                            <span className="card-swap-title" style={{ flex: 1 }}>
+                              {catTitle || title}
+                            </span>
+                            <span className={`status-badge status-${item.status}`}>
+                              {t.statuses[item.status]}
+                            </span>
+                            <span className="tabular-nums text-[10px] font-semibold text-white/55">
+                              {String(idx + 1).padStart(2, "0")}/{String(products.length).padStart(2, "0")}
+                            </span>
+                          </div>
+
+                          {/* Product Image Area */}
+                          <div
+                            className="card-swap-media"
+                            style={{
+                              background: "#ffffff",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              padding: 8,
+                            }}
+                          >
+                            {item.cover_image ? (
+                              <img
+                                src={resolveAssetUrl(item.cover_image)}
+                                alt={title}
+                                draggable={false}
+                                style={{ objectFit: "contain", padding: 6 }}
+                              />
+                            ) : (
+                              <EntityIcon value={item.icon} size={64} />
+                            )}
+                          </div>
+
+                          {/* Footer Title, Selling Point & Price */}
+                          <div className="flex items-end justify-between gap-2 px-1 pt-0.5">
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm sm:text-[15px] font-semibold text-white truncate">
+                                {title}
+                              </div>
+                              <div className="text-[11px] text-[#BBCCD7]/75 truncate">
+                                {subtitle || (lang === "zh" ? "点击查看卖点与详细描述" : "Tap for highlights & details")}
+                              </div>
+                            </div>
+                            <div className="flex flex-col items-end shrink-0">
+                              <span className="tabular-nums text-lg sm:text-xl font-bold text-white leading-none">
+                                {formatPrice(item.price)}
+                              </span>
+                              <span className="text-[9.5px] text-cyan-300/90 mt-1">
+                                {lang === "zh" ? "点卡片看详情" : "View details"}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </Card>
+                    );
+                  })}
+                </CardSwap>
+              </div>
+
+              {/* Deck Controls & Live Index Indicator */}
+              {products.length > 1 && (
+                <div className="mt-2 flex items-center gap-2 rounded-full border border-white/20 bg-[#0C0C0C]/65 backdrop-blur-xl px-3 py-1.5 shadow-lg">
                   <button
                     type="button"
-                    onClick={() => onSelectProduct(featured)}
-                    className="group relative w-[280px] sm:w-[330px] md:w-[360px] rounded-[28px] border border-white/25 bg-white/[0.09] backdrop-blur-2xl p-4 sm:p-5 text-left cursor-pointer shadow-[0_28px_70px_-20px_rgba(0,0,0,0.88)] hover:border-white/55 transition-colors"
+                    aria-label={lang === "zh" ? "上一个商品" : "Previous product"}
+                    onClick={() => cardSwapRef.current?.prev()}
+                    className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className={`status-badge status-${featured.status}`}>
-                        {t.statuses[featured.status]}
-                      </span>
-                      <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-white">
-                        <EntityIcon value={featured.icon} size={18} />
-                      </div>
-                    </div>
-
-                    <div className="w-full aspect-[4/3] rounded-2xl bg-white/95 overflow-hidden flex items-center justify-center p-2.5">
-                      {featured.cover_image ? (
-                        <img
-                          src={resolveAssetUrl(featured.cover_image)}
-                          alt={lang === "zh" ? featured.name_zh : featured.name_en}
-                          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <EntityIcon value={featured.icon} size={68} />
-                      )}
-                    </div>
-
-                    <div className="mt-3.5 flex items-end justify-between gap-3">
-                      <div className="min-w-0">
-                        {featuredCat && (
-                          <div className="text-[11px] uppercase tracking-widest text-[#BBCCD7]/75">
-                            {lang === "zh" ? featuredCat.name_zh : featuredCat.name_en}
-                          </div>
-                        )}
-                        <div className="text-base sm:text-lg font-semibold text-white truncate">
-                          {lang === "zh" ? featured.name_zh : featured.name_en}
-                        </div>
-                      </div>
-                      <span className="tabular-nums text-xl sm:text-2xl font-bold text-white shrink-0">
-                        {formatPrice(featured.price)}
-                      </span>
-                    </div>
+                    <ChevronLeft size={15} />
                   </button>
-                </Magnet>
-              </FadeIn>
+
+                  <button
+                    type="button"
+                    onClick={() => activeProduct && onSelectProduct(activeProduct)}
+                    className="flex items-center gap-2 px-2 text-xs text-[#E2EDF5] hover:text-cyan-300 transition-colors cursor-pointer max-w-[200px] sm:max-w-[250px]"
+                  >
+                    <span className="tabular-nums font-semibold text-cyan-300 shrink-0">
+                      {String(activeSwapIndex + 1).padStart(2, "0")}/{String(products.length).padStart(2, "0")}
+                    </span>
+                    <span className="truncate font-medium">
+                      {activeProduct ? (lang === "zh" ? activeProduct.name_zh : activeProduct.name_en) : ""}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-label={lang === "zh" ? "下一个商品" : "Next product"}
+                    onClick={() => cardSwapRef.current?.next()}
+                    className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+                  >
+                    <ChevronRight size={15} />
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
-          {/* RIGHT WING: Floating Side Product Cards + Interactive Category Pills */}
+          {/* RIGHT WING */}
           <div className="hidden lg:flex flex-col items-start gap-3.5 shrink-0">
             <motion.div
               initial={{ opacity: 0, x: 30 }}
@@ -375,20 +475,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Sparkles size={12} className="text-purple-300" />
               <span>
                 {lang === "zh"
-                  ? "点击任意悬浮卡查看卖点与详情"
-                  : "Tap any card for details"}
+                  ? "拖拽换卡 / 点击任意卡查看详情"
+                  : "Drag to swap · Tap for details"}
               </span>
             </motion.div>
 
             {rightCards.map((item, idx) => renderWingCard(item, "right", idx))}
 
-            {/* Quick Category Pills */}
             {parentCategories.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.5 }}
-                className="flex flex-wrap gap-2 max-w-[292px]"
+                className="flex flex-wrap gap-2 max-w-[266px]"
               >
                 {parentCategories.slice(0, 4).map((cat) => (
                   <button
