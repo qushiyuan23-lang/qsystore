@@ -333,6 +333,35 @@
       "sort_order": 7,
       "created_at": "2026-12-18T07:05:51.866Z",
       "updated_at": "2026-12-18T07:05:51.866Z"
+    },
+    {
+      "id": "prod-32897c64-5",
+      "category_id": "cat-b3b07de5-2",
+      "name_zh": "国际版剪映capcut pro成品号（全程质保）",
+      "name_en": "国际版剪映capcut pro成品号（全程质保）",
+      "subtitle_zh": "最多登陆两台设备",
+      "subtitle_en": "",
+      "icon": "uploads/2026-12/440b7ec7-9abf-44e3-a8a5-68d0cc249a24.png",
+      "price": 0,
+      "status": "in_stock",
+      "cover_image": "uploads/2026-12/f4ae0c89-2c42-4f71-b9be-de233dc80607.png",
+      "images": [
+        "uploads/2026-12/f4ae0c89-2c42-4f71-b9be-de233dc80607.png"
+      ],
+      "description_zh": "",
+      "description_en": "",
+      "specs": [
+        {
+          "key_zh": "规格",
+          "key_en": "Spec",
+          "value_zh": "",
+          "value_en": ""
+        }
+      ],
+      "is_published": 1,
+      "sort_order": 8,
+      "created_at": "2026-12-18T07:11:51.173Z",
+      "updated_at": "2026-12-18T07:11:51.173Z"
     }
   ]
 }
