@@ -95,6 +95,17 @@
       "sort_order": 3,
       "is_visible": 1,
       "created_at": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "id": "cat-a5063c98-7",
+      "parent_id": null,
+      "name_zh": "muse ai",
+      "name_en": "muse ai",
+      "slug": "muse-ai",
+      "icon": "uploads/2026-12/8c4cdc3f-cc9c-4b0c-920b-1b329814df8b.png",
+      "sort_order": 5,
+      "is_visible": 1,
+      "created_at": "2026-12-18T06:58:44.279Z"
     }
   ],
   "products": [
