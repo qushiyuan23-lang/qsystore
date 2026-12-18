@@ -108,6 +108,17 @@
       "created_at": "2026-12-18T06:58:44.279Z"
     },
     {
+      "id": "cat-b3b07de5-2",
+      "parent_id": null,
+      "name_zh": "capcut（国际版剪映）",
+      "name_en": "capcut（国际版剪映）",
+      "slug": "capcut-国际版剪映",
+      "icon": "uploads/2026-12/75b7f70e-b443-460f-b96f-d17c4f766abd.png",
+      "sort_order": 6,
+      "is_visible": 1,
+      "created_at": "2026-12-18T07:10:04.322Z"
+    },
+    {
       "id": "cat-0411af21-6",
       "parent_id": null,
       "name_zh": "Gemini",
