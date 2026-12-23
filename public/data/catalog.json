@@ -190,6 +190,35 @@
       "updated_at": "2026-12-18T06:25:06.909Z"
     },
     {
+      "id": "prod-005c7624-5",
+      "category_id": "cat-digital",
+      "name_zh": "域名邮箱！！ plus账号专用长效换绑邮箱（不是成品Plus)",
+      "name_en": "域名邮箱！！ plus账号专用长效换绑邮箱（不是成品Plus)",
+      "subtitle_zh": "针对可以账密2fa登录网页版，登陆codex弹邮箱验证，且原来账号无邮箱链接或者链接失效（解决办法是换绑长效邮箱），邮箱质保30天，可以续期！  不质保换绑成功，保证邮箱可以正常使用接收邮件（部分账号官方需要旧邮箱收验码才能换）  非质量问题不退不换。  操作方式：无痕模式官方网页登录后进入设置进行更改",
+      "subtitle_en": "",
+      "icon": "uploads/2026-12/f0950a9a-916a-4176-b291-04fc43d80fce.jpg",
+      "price": 3,
+      "status": "in_stock",
+      "cover_image": "uploads/2026-12/06d6b4a7-2b75-4302-b000-c0dce78e997a.jpg",
+      "images": [
+        "uploads/2026-12/06d6b4a7-2b75-4302-b000-c0dce78e997a.jpg"
+      ],
+      "description_zh": "",
+      "description_en": "",
+      "specs": [
+        {
+          "key_zh": "规格",
+          "key_en": "Spec",
+          "value_zh": "",
+          "value_en": ""
+        }
+      ],
+      "is_published": 1,
+      "sort_order": 3,
+      "created_at": "2026-12-23T04:06:47.992Z",
+      "updated_at": "2026-12-23T04:06:47.992Z"
+    },
+    {
       "id": "prod-d802a2f1-d",
       "category_id": "cat-audio-headphone",
       "name_zh": "gpt plus直冲自己号",
