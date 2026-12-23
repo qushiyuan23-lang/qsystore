@@ -371,7 +371,7 @@
       "subtitle_zh": "最多登陆两台设备",
       "subtitle_en": "",
       "icon": "uploads/2026-12/440b7ec7-9abf-44e3-a8a5-68d0cc249a24.png",
-      "price": 0,
+      "price": 15,
       "status": "in_stock",
       "cover_image": "uploads/2026-12/f4ae0c89-2c42-4f71-b9be-de233dc80607.png",
       "images": [
@@ -390,7 +390,7 @@
       "is_published": 1,
       "sort_order": 8,
       "created_at": "2026-12-18T07:11:51.173Z",
-      "updated_at": "2026-12-18T07:11:51.173Z"
+      "updated_at": "2026-12-23T04:08:19.557Z"
     }
   ]
 }
